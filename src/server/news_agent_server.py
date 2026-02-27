@@ -51,9 +51,6 @@ from fastmcp import Context, FastMCP
 env_path = Path(__file__).parent.parent.parent / ".env"
 load_dotenv(env_path)
 
-# Add project root to path so we can import from src.server
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-
 # Service imports
 from src.server.config.settings import get_settings
 from src.server.services.article_memory_v2 import ArticleMemoryService

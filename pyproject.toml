@@ -1,10 +1,10 @@
 [project]
-name = "nyu_agentic_ai_workshop"
+name = "iflow-mcp_adityaarunsinghal-nyu_agentic_ai_workshop"
 version = "0.1.0"
 description = "nyu_agentic_ai_workshop"
-requires-python = ">=3.13.7"
+requires-python = ">=3.11"
 dependencies = [
-    "mcp>=1.0.0",
+    "mcp>=1.24.0",
     "httpx>=0.27.0",
     "chromadb>=0.4.0",
     "pydantic>=2.0.0",
@@ -12,7 +12,6 @@ dependencies = [
     "beautifulsoup4>=4.12.0",
     "tenacity>=8.2.0",
     "fastmcp>=2.11.3",
-    "fast-agent-mcp>=0.3.12",
     "typing-extensions>=4.15.0",
     "deprecated>=1.2.18",
     "ipykernel>=6.30.1",
@@ -21,7 +20,7 @@ dependencies = [
     "pandas>=2.3.2",
     "nbformat>=5.10.4",
     "python-dotenv>=1.1.1",
-    "black[jupyter]>=25.9.0",
+    "black[jupyter]>=25.1.0",
     "requests-cache>=1.2.1",
     "html2text>=2025.4.15",
     "ipywidgets>=8.1.7",
@@ -34,12 +33,12 @@ dependencies = [
     "httptools>=0.6.4",
 ]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[project.scripts]
+news-agent-server = "src.server.news_agent_server_main:main"
 
-[tool.hatch.build.targets.wheel]
-packages = ["."]
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
 
 [dependency-groups]
 dev = [
@@ -53,7 +52,7 @@ dev = [
 
 [tool.black]
 line-length = 88
-target-version = ['py313']
+target-version = ['py311']
 
 [tool.ruff]
 line-length = 88
@@ -61,7 +60,7 @@ select = ["E", "F", "I", "N", "W"]
 ignore = ["E501"]
 
 [tool.mypy]
-python_version = "3.13"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
